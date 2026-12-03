@@ -562,6 +562,190 @@
             background: rgba(255,255,255,0.9);
         }
 
+        /* Workshops Section */
+        .workshop-intro {
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+            text-align: center;
+        }
+
+        .workshop-intro p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--color-mid);
+        }
+
+        .workshop-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: var(--spacing-lg);
+            align-items: start;
+            max-width: 1100px;
+            margin: 0 auto var(--spacing-md) auto;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .workshop-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(74, 155, 142, 0.3);
+            padding: var(--spacing-md);
+        }
+
+        .workshop-price {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .workshop-price-amount {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--color-primary);
+        }
+
+        .workshop-price-note {
+            color: var(--color-mid);
+            font-size: 1rem;
+        }
+
+        .workshop-voucher {
+            display: inline-block;
+            margin-top: var(--spacing-sm);
+            padding: 0.4rem 0.9rem;
+            border: 1px solid var(--color-primary);
+            color: var(--color-primary);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .workshop-label {
+            margin: var(--spacing-md) 0 0.75rem;
+            color: var(--color-primary);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .workshop-dates {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .workshop-dates li {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 84px;
+            padding: 0.6rem 0.8rem;
+            background: var(--color-dark);
+            border-top: 3px solid var(--color-primary);
+            color: var(--color-mid);
+            line-height: 1.2;
+        }
+
+        .workshop-dates .day,
+        .workshop-dates .month {
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .workshop-dates .date {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #f0f0f0;
+            line-height: 1.1;
+        }
+
+        .workshop-time {
+            margin-top: 0.75rem;
+            color: var(--color-mid);
+            font-size: 1.05rem;
+        }
+
+        .workshop-facts {
+            margin-top: var(--spacing-md);
+            display: grid;
+            gap: 1rem;
+        }
+
+        .workshop-facts dt {
+            color: var(--color-primary);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .workshop-facts dd {
+            color: var(--color-mid);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .workshop-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: var(--spacing-md);
+        }
+
+        .workshop-actions .contact-button {
+            padding: 0.9rem 1.6rem;
+            font-size: 1rem;
+        }
+
+        .workshop-terms {
+            margin-top: var(--spacing-md);
+            padding-top: var(--spacing-sm);
+            border-top: 1px solid rgba(176, 176, 176, 0.2);
+            color: var(--color-mid);
+            font-size: 0.9rem;
+            font-style: italic;
+            opacity: 0.85;
+        }
+
+        .workshop-terms ul {
+            list-style: none;
+            margin-top: 0.4rem;
+        }
+
+        .workshop-photo {
+            overflow: hidden;
+            background: #000000;
+            cursor: pointer;
+        }
+
+        .workshop-photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .workshop-photo:hover img {
+            transform: scale(1.04);
+        }
+
+        /* Two landscape photos at matching heights: flex-grow = each photo's width/height */
+        .workshop-photo-row {
+            display: flex;
+            gap: var(--spacing-md);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .workshop-photo-row .workshop-photo:nth-child(1) { flex: 1.541 1 0; }
+        .workshop-photo-row .workshop-photo:nth-child(2) { flex: 1.995 1 0; }
+
         /* Contact Section */
         .contact-content {
             max-width: 800px;
@@ -655,10 +839,29 @@
 
             nav ul {
                 gap: var(--spacing-sm);
+                flex-wrap: wrap;
+                justify-content: center;
             }
 
             .hero {
                 padding: 100px 20px 60px;
+            }
+
+            .workshop-content {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-md);
+            }
+
+            .workshop-card {
+                padding: var(--spacing-md) var(--spacing-sm);
+            }
+
+            .workshop-photo-row {
+                flex-direction: column;
+            }
+
+            .workshop-photo-row .workshop-photo:nth-child(n) {
+                flex: none;
             }
 
             .hero h1 {
@@ -772,6 +975,7 @@
 
             <ul>
                 <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#workshops">Workshops</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li><a href="https://www.instagram.com/memsmosaics/" target="_blank" class="instagram-link">Instagram</a></li>
@@ -914,6 +1118,77 @@
                 </div>
             </div>
             
+        </div>
+    </section>
+
+    <!-- Workshops Section -->
+    <section id="workshops">
+        <div class="section-header">
+            <h2>Workshops</h2>
+            <p class="subtitle">Make your own mosaic platter in a day</p>
+        </div>
+
+        <div class="workshop-intro">
+            <p>
+                Spend a full day making a beautiful mosaic platter. Design ideas, mosaic techniques
+                and all materials are included. Classes are kept small, with a maximum of 7 people.
+            </p>
+        </div>
+
+        <div class="workshop-content">
+            <div class="workshop-card">
+                <div class="workshop-price">
+                    <span class="workshop-price-amount">$195</span>
+                    <span class="workshop-price-note">per workshop, all materials included</span>
+                </div>
+                <p class="workshop-voucher">Christmas gift vouchers available</p>
+
+                <h3 class="workshop-label">Dates · January 2027</h3>
+                <ul class="workshop-dates">
+                    <li><span class="day">Fri</span><span class="date">8</span><span class="month">Jan</span></li>
+                    <li><span class="day">Wed</span><span class="date">13</span><span class="month">Jan</span></li>
+                    <li><span class="day">Sat</span><span class="date">16</span><span class="month">Jan</span></li>
+                </ul>
+                <p class="workshop-time">10.30am – 4.30pm each day</p>
+
+                <dl class="workshop-facts">
+                    <div>
+                        <dt>Lunch break</dt>
+                        <dd>12.30 – 1pm. BYO lunch, coffee and tea included.</dd>
+                    </div>
+                    <div>
+                        <dt>Address</dt>
+                        <dd>25 Cook Terrace, Mona Vale</dd>
+                    </div>
+                </dl>
+
+                <div class="workshop-actions">
+                    <a id="workshopEmailLink" class="contact-button" href="#contact">Book by email</a>
+                    <a id="workshopPhoneLink" class="contact-button secondary" href="#contact">Call to book</a>
+                </div>
+
+                <div class="workshop-terms">
+                    Terms and conditions
+                    <ul>
+                        <li>No experience required.</li>
+                        <li>Your space is reserved when full payment is received.</li>
+                        <li>Non-refundable. Transferable.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="workshop-photo" onclick="openModal(this)">
+                <img src="images/workshop-platters-pair.jpg" alt="Two mosaic serving platters, one in orange and lilac and one in green and red, each set with antique coins">
+            </div>
+        </div>
+
+        <div class="workshop-photo-row">
+            <div class="workshop-photo" onclick="openModal(this)">
+                <img src="images/workshop-platters-four.jpg" alt="Four mosaic serving platters made in the workshop, in green, purple, orange and blue-and-white designs">
+            </div>
+            <div class="workshop-photo" onclick="openModal(this)">
+                <img src="images/workshop-bottle-platter.jpg" alt="Serving board with a flattened blue glass bottle framed by a border of blue, orange and yellow tiles">
+            </div>
         </div>
     </section>
 
@@ -1127,9 +1402,12 @@
             const addr = `${user}@${domain}`;
 
             const link = document.getElementById("emailLink");
-            if (!link) return;
+            if (link) link.href = `mailto:${addr}`;
 
-            link.href = `mailto:${addr}`;
+            const workshopLink = document.getElementById("workshopEmailLink");
+            if (workshopLink) {
+                workshopLink.href = `mailto:${addr}?subject=${encodeURIComponent("Mosaic workshop booking")}`;
+            }
         })();
 
         // Phone obfuscation (basic)
@@ -1138,10 +1416,16 @@
             const formatted = phone.replace(/(\d{4})(\d{3})(\d{3})/, "$1 $2 $3"); // Formats as: 0412 345 678
 
             const link = document.getElementById("phoneLink");
-            if (!link) return;
+            if (link) {
+                link.href = `tel:${phone}`;
+                link.textContent = formatted; // Optional: shows the formatted number
+            }
 
-            link.href = `tel:${phone}`;
-            link.textContent = formatted; // Optional: shows the formatted number
+            const workshopLink = document.getElementById("workshopPhoneLink");
+            if (workshopLink) {
+                workshopLink.href = `tel:${phone}`;
+                workshopLink.textContent = `Call ${formatted}`;
+            }
         })();
 
     </script>
